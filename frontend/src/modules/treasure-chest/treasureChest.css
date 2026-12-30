@@ -4,7 +4,8 @@
   overflow-y: auto;
   color: var(--editorial-text-on-dark);
   font-family: var(--editorial-font-body);
-  background: radial-gradient(
+  background-color: var(--editorial-night);
+  background-image: radial-gradient(
     ellipse at 50% 42%,
     #40302b 0,
     #292220 46%,
@@ -91,7 +92,7 @@
   width: min(1180px, calc(100% - 2rem));
   min-height: calc(100dvh - 73px);
   margin: 0 auto;
-  padding: 1.25rem 0 6.5rem;
+  padding: 1rem 0 calc(7.5rem + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -130,16 +131,19 @@
   height: clamp(290px, 44vh, 450px);
   position: relative;
   margin: 0.1rem auto 0.5rem;
+  overflow: visible;
 }
 
 .chest-stage-selecting_envelope {
   width: min(980px, 100%);
   height: clamp(340px, 54vh, 540px);
+  overflow: visible;
 }
 
 .chest-stage-opening_envelope {
-  width: min(860px, 100%);
-  height: clamp(270px, 40vh, 390px);
+  width: min(920px, 100%);
+  height: clamp(320px, 52vh, 500px);
+  overflow: visible;
 }
 
 .treasure-chest-3d {
@@ -363,12 +367,15 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 12;
-  width: min(640px, calc(100% - 1.5rem));
+  width: min(
+    640px,
+    calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 1.5rem)
+  );
 }
 
 .chest-dock-bar {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.55rem 0.72rem;
@@ -444,7 +451,7 @@
 
 .chest-toast {
   position: fixed;
-  bottom: 5.3rem;
+  bottom: calc(5.3rem + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 14;
@@ -493,96 +500,9 @@
   color: var(--editorial-muted-on-dark);
 }
 
+/* Modal de apertura desactivada: la apertura ocurre en la escena 3D */
 .chest-envelope-opening {
-  position: relative;
-  z-index: 6;
-  width: min(340px, calc(100% - 1rem));
-  margin: 0.35rem auto 1.5rem;
-  padding: 1.1rem 1rem;
-  border: 1px solid var(--editorial-border-on-dark);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--editorial-night) 88%, transparent);
-  box-shadow: 0 18px 50px rgb(0 0 0 / 35%);
-}
-
-.chest-envelope-opening h2 {
-  margin: 0.65rem 0 0.25rem;
-  color: var(--editorial-ivory);
-  font: 400 1.35rem var(--editorial-font-display);
-}
-.chest-envelope-opening p {
-  margin: 0.25rem 0;
-  color: var(--editorial-muted-on-dark);
-}
-
-.chest-opening-envelope-art {
-  position: relative;
-  width: min(190px, 70%);
-  height: 116px;
-  margin: 0 auto;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 8px;
-  background: hsl(var(--envelope-hue, 340deg) 38% 82%);
-  box-shadow: 0 10px 26px rgb(0 0 0 / 35%);
-  perspective: 450px;
-  animation: envelope-card-rise 2.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chest-opening-envelope-flap {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 55%;
-  background: hsl(var(--envelope-hue, 340deg) 34% 74%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  animation: envelope-opening-flap 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.chest-opening-envelope-seal {
-  position: absolute;
-  z-index: 2;
-  top: 43%;
-  left: 50%;
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--editorial-rose-deep);
-  color: var(--editorial-ivory);
-  animation: envelope-seal-break 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
-}
-
-@keyframes envelope-opening-flap {
-  to {
-    transform: rotateX(180deg);
-  }
-}
-@keyframes envelope-seal-break {
-  0%,
-  28% {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(22px, -38px) rotate(34deg) scale(0.5);
-  }
-}
-@keyframes envelope-card-rise {
-  0% {
-    transform: translateY(28px) scale(0.96);
-  }
-  70% {
-    transform: translateY(-12px) scale(1.02);
-  }
-  100% {
-    transform: translateY(0) scale(1);
-  }
+  display: none;
 }
 
 .chest-detail-error {
@@ -603,6 +523,7 @@
   padding: clamp(0.5rem, 2vw, 1rem);
   display: grid;
   place-items: center;
+  background-color: var(--editorial-night);
 }
 
 /* Player de historias */
@@ -643,7 +564,7 @@
 .story-toolbar {
   z-index: 5;
   position: absolute;
-  top: 25px;
+  top: calc(25px + env(safe-area-inset-top));
   left: 0;
   right: 0;
   display: flex;
@@ -815,7 +736,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem;
+  padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
   background: var(--editorial-night);
 }
 .story-control-button {
@@ -890,20 +811,20 @@
   min-height: 100dvh;
   width: 100%;
   overflow-x: hidden;
-  background: radial-gradient(
+  background-color: var(--editorial-night);
+  background-image: radial-gradient(
     ellipse at 50% 42%,
     #40302b 0,
     #292220 46%,
     var(--editorial-night) 100%
   );
-  background-color: var(--editorial-night);
 }
 
 .chest-gate-content {
   width: min(760px, calc(100% - 2rem));
   min-height: calc(100dvh - 72px);
   margin: 0 auto;
-  padding: 2rem 0 3.5rem;
+  padding: 2rem 0 calc(3.5rem + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1248,34 +1169,46 @@
   .chest-main-content {
     min-height: calc(100dvh - 150px);
     padding-top: 0.85rem;
-    padding-bottom: 8.5rem;
+    padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
   }
   .chest-stage,
   .chest-stage-selecting_envelope {
     height: clamp(270px, 42vh, 380px);
+  }
+  .chest-stage-opening_envelope {
+    height: clamp(290px, 46vh, 420px);
   }
   .chest-closed-prompt h1 {
     font-size: clamp(1.8rem, 8vw, 2.45rem);
   }
   .chest-dock-bar {
     border-radius: 22px;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
   }
   .chest-dock-actions {
     grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+  .chest-dock-actions .chest-dock-open {
+    width: 100%;
     justify-content: center;
+  }
+  .chest-playing-page {
+    padding: 0;
   }
   .story-player {
     width: 100%;
-    height: calc(100dvh - 1rem);
-    min-height: min(420px, calc(100dvh - 1rem));
-    border-radius: 18px;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 100dvh;
+    border-radius: 0;
   }
   .story-hint {
     display: none;
   }
   .story-controls {
-    padding: 0.65rem;
+    padding: 0.65rem 0.65rem calc(0.65rem + env(safe-area-inset-bottom));
   }
   .story-control-button {
     padding: 0.65rem 0.7rem;

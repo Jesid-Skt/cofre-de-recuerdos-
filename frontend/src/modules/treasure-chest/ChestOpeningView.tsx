@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, MailOpen, Sparkles } from "lucide-react";
 import { api, getToken } from "../../api";
 import EnvelopeTimelapsePlayer from "./EnvelopeTimelapsePlayer";
@@ -34,17 +34,6 @@ function getTimedAction(phase: ChestMachineState["phase"]): keyof typeof phaseDu
 
 function envelopeSender(envelope: EnvelopeSummary): string {
   return envelope.guestName.trim() || "Un invitado especial";
-}
-
-function getEnvelopeAccentStyle(envelope: EnvelopeSummary) {
-  const seed = `${envelope._id}-${envelope.guestName}`;
-  let hash = 0;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash = (hash * 31 + seed.charCodeAt(i)) % 360;
-  }
-  return {
-    "--envelope-hue": `${hash}deg`
-  } as React.CSSProperties;
 }
 
 export default function ChestOpeningView({
@@ -87,10 +76,6 @@ export default function ChestOpeningView({
   const dispatchChest = useCallback(
     (action: ChestAction) => dispatch({ action, total: totalEnvelopes }),
     [totalEnvelopes]
-  );
-  const selectedEnvelope = useMemo(
-    () => envelopes.find(envelope => envelope._id === state.selectedEnvelopeId),
-    [envelopes, state.selectedEnvelopeId]
   );
   const detailsQuery = useQuery<EnvelopeDetails>({
     queryKey: ["chest-envelope-details", eventId, state.selectedEnvelopeId, accessToken],
@@ -467,43 +452,17 @@ export default function ChestOpeningView({
           </div>
         )}
 
-        <AnimatePresence>
-          {state.phase === "opening_envelope" && (
-            <motion.section
-              className="chest-envelope-opening"
-              initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-              aria-label="Apertura del sobre seleccionado"
-            >
-              {selectedEnvelope && (
-                <div
-                  className="chest-opening-envelope-art"
-                  style={getEnvelopeAccentStyle(selectedEnvelope)}
-                  aria-hidden="true"
-                >
-                  <span className="chest-opening-envelope-flap" />
-                  <span className="chest-opening-envelope-seal">
-                    <Sparkles size={16} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                </div>
-              )}
-              {selectedEnvelope && <h2>{envelopeSender(selectedEnvelope)}</h2>}
-              <p>{detailsQuery.isError ? "No se pudo cargar este sobre." : "Abriendo su mensaje con cariño…"}</p>
-              {detailsQuery.isError && (
-                <div className="chest-detail-error" role="alert">
-                  <button className="button secondary" type="button" onClick={() => void detailsQuery.refetch()}>
-                    Reintentar
-                  </button>
-                  <button className="text-button" type="button" onClick={() => dispatchChest({ type: "BACK_TO_SELECTION" })}>
-                    Volver a los sobres
-                  </button>
-                </div>
-              )}
-            </motion.section>
-          )}
-        </AnimatePresence>
+        {state.phase === "opening_envelope" && detailsQuery.isError && (
+          <div className="chest-detail-error" role="alert">
+            <p>No se pudo cargar este sobre.</p>
+            <button className="button secondary" type="button" onClick={() => void detailsQuery.refetch()}>
+              Reintentar
+            </button>
+            <button className="text-button" type="button" onClick={() => dispatchChest({ type: "BACK_TO_SELECTION" })}>
+              Volver a los sobres
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );
