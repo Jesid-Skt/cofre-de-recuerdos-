@@ -25,10 +25,10 @@
   --editorial-story-shadow: rgb(0 0 0 / 34%);
   --editorial-font-display: "Playfair Display", Georgia, serif;
   --editorial-font-body: "DM Sans", sans-serif;
-  --editorial-title-size: clamp(2.4rem, 7vw, 4.5rem);
-  --editorial-subtitle-size: clamp(1rem, 2.8vw, 1.2rem);
-  --editorial-counter-size: clamp(0.72rem, 2vw, 0.9rem);
-  --editorial-button-size: clamp(0.82rem, 2.4vw, 1rem);
+  --editorial-title-size: clamp(2.15rem, 4.6vw, 3.6rem);
+  --editorial-subtitle-size: clamp(1.05rem, 2vw, 1.35rem);
+  --editorial-counter-size: clamp(0.84rem, 1.4vw, 0.98rem);
+  --editorial-button-size: clamp(0.92rem, 1.4vw, 1.05rem);
   --chest-wood-light: #bd8550;
   --chest-wood-mid: #96613e;
   --chest-wood-dark: #714832;
@@ -49,10 +49,14 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  background-color: var(--editorial-night);
+}
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 button,
 input,
@@ -86,7 +90,7 @@ h1 em,
   font-weight: 400;
 }
 h2 {
-  font-size: 1.65rem;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
   margin-bottom: 0.35rem;
 }
 .muted {
@@ -95,12 +99,12 @@ h2 {
 }
 .eyebrow {
   color: var(--rose);
-  font-size: 0.68rem;
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
   font-weight: 700;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.16em;
 }
 .small {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 .button {
   display: inline-flex;
@@ -110,7 +114,7 @@ h2 {
   border: 0;
   border-radius: 999px;
   padding: 0.8rem 1.3rem;
-  font-size: 0.86rem;
+  font-size: var(--editorial-button-size);
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -141,14 +145,14 @@ h2 {
 }
 .error {
   color: #a83232;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 .notice {
   background: #eef0e9;
   padding: 0.8rem 1rem;
   border-radius: 12px;
   color: #526247;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 .notice.error {
   background: #fae9e6;
@@ -156,14 +160,14 @@ h2 {
 }
 
 .login-page {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(280px, 1fr) minmax(320px, 0.9fr);
   background: #f7f3ed;
 }
 .login-art {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   background: linear-gradient(145deg, #ddc6b6, #a77a74);
   display: grid;
@@ -210,7 +214,7 @@ h2 {
   display: grid;
   gap: 0.45rem;
   color: #686057;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 input,
 textarea {
@@ -244,7 +248,7 @@ summary:focus-visible {
 .brand {
   text-decoration: none;
   font-family: var(--serif);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
 }
 .dashboard-content {
   width: min(1120px, calc(100% - 2rem));
@@ -323,7 +327,7 @@ summary:focus-visible {
   border-radius: 999px;
   background: var(--editorial-white);
   color: var(--rose-dark);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   transition:
     background 0.2s,
@@ -342,7 +346,7 @@ summary:focus-visible {
   margin: 0;
   padding: 0 0.9rem 0.7rem;
   color: var(--rose-dark);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 .events-empty {
   margin: 2rem 0;
@@ -417,7 +421,7 @@ summary:focus-visible {
 }
 .event-link-card .muted {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 .chest-link-warning {
   margin: 0;
@@ -426,7 +430,7 @@ summary:focus-visible {
   border-radius: 0 8px 8px 0;
   background: var(--editorial-surface);
   color: var(--editorial-paper-text);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.5;
 }
 .event-link-card label {
@@ -434,14 +438,14 @@ summary:focus-visible {
   gap: 0.4rem;
   margin-top: 0.2rem;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 .event-link-card .event-link-url {
   width: 100%;
   min-width: 0;
   padding: 0.7rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 .event-link-actions {
   display: flex;
@@ -456,7 +460,7 @@ summary:focus-visible {
 .event-access-status {
   margin: 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   line-height: 1.5;
 }
 .event-access-status.is-open {
@@ -469,7 +473,7 @@ summary:focus-visible {
 }
 .copy-feedback {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 .admin-grid {
   display: grid;
@@ -494,7 +498,7 @@ summary:focus-visible {
 }
 .invite-link input {
   width: 100%;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
 }
 .invite-link .button {
   justify-self: start;
@@ -507,7 +511,7 @@ summary:focus-visible {
   border-radius: 50%;
   background: #f3e8e5;
   color: var(--rose-dark);
-  font: 600 0.8rem "DM Sans";
+  font: 600 0.82rem "DM Sans";
 }
 .envelope-list {
   display: grid;
@@ -542,7 +546,7 @@ summary:focus-visible {
 }
 .envelope-copy span {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   margin-top: 0.2rem;
 }
 .envelope-copy p {
@@ -577,7 +581,7 @@ summary:focus-visible {
   border-top: 1px solid var(--line);
   padding: 0.55rem 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 .envelope-row img,
 .envelope-row video {
@@ -597,13 +601,14 @@ summary:focus-visible {
 }
 
 .guest-page {
-  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 .guest-pill {
   border: 1px solid var(--line);
-  padding: 0.55rem 0.85rem;
+  padding: 0.6rem 1rem;
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
@@ -647,7 +652,8 @@ summary:focus-visible {
 }
 .section-heading p {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.5;
   margin: 0.3rem 0 0;
 }
 .step {
@@ -659,7 +665,7 @@ summary:focus-visible {
   border-radius: 50%;
   background: #f4e8e2;
   color: var(--rose);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 .preview-canvas {
@@ -692,7 +698,7 @@ summary:focus-visible {
   margin: 0;
   padding: 0 1rem;
   color: var(--editorial-paper-text);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .envelope-preview-sequence {
   position: absolute;
@@ -712,7 +718,7 @@ summary:focus-visible {
   border-radius: 999px;
   background: color-mix(in srgb, var(--editorial-white) 90%, transparent);
   color: var(--editorial-paper-text);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   line-height: 1.3;
   box-shadow: 0 4px 14px rgb(57 51 46 / 10%);
 }
@@ -723,7 +729,7 @@ summary:focus-visible {
   gap: 0.75rem;
   margin-top: 1rem;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.84rem;
 }
 .studio-preview-button {
   min-height: 36px;
@@ -732,7 +738,7 @@ summary:focus-visible {
   padding: 0.45rem 0.85rem;
   background: var(--editorial-white);
   color: var(--rose-dark);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 600;
   transition:
     background 0.2s,
@@ -758,7 +764,7 @@ summary:focus-visible {
   padding: 0.55rem 0.65rem;
   background: transparent;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   transition:
     background 0.2s,
@@ -789,7 +795,7 @@ summary:focus-visible {
   gap: 0.45rem;
   min-width: 0;
   color: var(--editorial-paper-text);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 .studio-field-wide {
@@ -824,7 +830,7 @@ summary:focus-visible {
 .studio-color-picker legend {
   margin-bottom: 0.6rem;
   color: var(--editorial-paper-text);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 .studio-color-picker:disabled {
@@ -892,7 +898,7 @@ summary:focus-visible {
   align-items: center;
   gap: 0.65rem;
   color: var(--editorial-paper-text);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 .studio-check-field input {
@@ -919,7 +925,8 @@ summary:focus-visible {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.5;
   margin-top: 0.5rem;
 }
 
@@ -932,7 +939,8 @@ summary:focus-visible {
   display: grid;
   gap: 0.45rem;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.5;
   transition:
     border-color 0.2s,
     background 0.2s;
@@ -995,7 +1003,7 @@ summary:focus-visible {
   background: #f4e8e2;
   border-radius: 20px;
   padding: 0.35rem 0.7rem;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   text-decoration: none;
 }
 
@@ -1005,7 +1013,8 @@ summary:focus-visible {
 }
 .privacy-note {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.5;
   text-align: center;
   margin: 0.8rem 0 0;
 }
@@ -1029,11 +1038,23 @@ summary:focus-visible {
 .guest-welcome h1 {
   margin: 1rem 0;
 }
+
 .deposited-page {
+  min-height: 100dvh;
+  width: 100%;
   display: grid;
   place-items: center;
-  padding: 2rem;
+  padding: calc(env(safe-area-inset-top) + 1.5rem) 1.25rem
+    calc(env(safe-area-inset-bottom) + 5.5rem);
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #40302b 0,
+    #292220 46%,
+    var(--editorial-night) 100%
+  );
+  color: var(--editorial-ivory);
 }
+
 .deposited-card {
   text-align: center;
   max-width: 560px;
@@ -1044,6 +1065,11 @@ summary:focus-visible {
 .deposited-card .button {
   margin-top: 1rem;
 }
+
+.deposited-card .muted {
+  color: var(--editorial-muted-on-dark);
+}
+
 .chest {
   width: 170px;
   height: 125px;
@@ -1125,8 +1151,8 @@ summary:focus-visible {
     font-size: 1.05rem;
   }
   .guest-pill {
-    font-size: 0.55rem;
-    padding: 0.45rem 0.6rem;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.78rem;
   }
   .inline-form {
     display: grid;
@@ -1148,7 +1174,7 @@ summary:focus-visible {
   .studio-tabs button {
     min-height: 40px;
     padding: 0.45rem 0.25rem;
-    font-size: 0.7rem;
+    font-size: 0.78rem;
   }
   .studio-control-grid {
     grid-template-columns: 1fr;
@@ -1238,7 +1264,7 @@ summary:focus-visible {
     transparent 39px,
     rgb(250 247 242 / 8%) 40px
   );
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   line-height: 1.78;
 }
 
@@ -1270,7 +1296,7 @@ summary:focus-visible {
 
 .guest-page .deposit-button {
   min-height: 48px;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
 }
 
 .story-spin {
