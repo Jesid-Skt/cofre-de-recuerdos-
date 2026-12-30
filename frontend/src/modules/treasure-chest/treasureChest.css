@@ -1178,7 +1178,7 @@
     height: clamp(270px, 42vh, 380px);
   }
   .chest-stage-opening_envelope {
-    height: clamp(330px, 54vh, 450px);
+    height: clamp(350px, 56vh, 460px);
   }
   .chest-closed-prompt h1 {
     font-size: clamp(1.8rem, 8vw, 2.45rem);
