@@ -50,18 +50,13 @@
   box-sizing: border-box;
 }
 html,
-body,
-#root {
-  min-height: 100dvh;
+body {
   background-color: var(--editorial-night);
 }
 body {
   margin: 0;
   min-width: 320px;
-}
-
-.deposited-page {
-  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  min-height: 100dvh;
 }
 button,
 input,
@@ -1051,8 +1046,7 @@ summary:focus-visible {
   place-items: center;
   padding: calc(env(safe-area-inset-top) + 1.5rem) 1.25rem
     calc(env(safe-area-inset-bottom) + 5.5rem);
-  background-color: var(--editorial-night);
-  background-image: radial-gradient(
+  background: radial-gradient(
     ellipse at 50% 42%,
     #40302b 0,
     #292220 46%,
@@ -1207,8 +1201,7 @@ summary:focus-visible {
 }
 
 .guest-page {
-  background-color: #161210;
-  background-image: none;
+  background: #161210;
   color: #f4ece6;
   --paper: #211b18;
   --line: rgb(250 247 242 / 14%);
