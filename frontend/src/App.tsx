@@ -967,7 +967,11 @@ function Dashboard({
                         className="text-button"
                         onClick={() => void revokeInvitation(invite._id)}
                       >
-                        <Trash2 size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <Trash2
+                          size={14}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                         Revocar
                       </button>
                     )}
@@ -1755,23 +1759,28 @@ function GuestPage({ invitationToken }: { invitationToken: string }) {
                 <span>Con cariño, {context.guestName}</span>
               </div>
               <div className="upload-area">
-                <label className="upload-dropzone">
+                <div className="upload-dropzone relative touch-manipulation">
                   <input
+                    id="cofre-upload-input"
                     type="file"
-                    accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                    accept="image/*,video/*,video/quicktime"
                     multiple
                     disabled={uploading}
-                    className="sr-only"
+                    aria-label="Agregar foto o video"
                     onChange={(event) => void uploadSelectedFiles(event)}
+                    className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                   />
-                  <span className="upload-button">
+                  <label
+                    htmlFor="cofre-upload-input"
+                    className="upload-button pointer-events-none"
+                  >
                     <Plus size={15} strokeWidth={2} aria-hidden="true" />
                     Agregar foto o video
-                  </span>
-                  <span className="upload-hint">
+                  </label>
+                  <span className="upload-hint pointer-events-none">
                     Imágenes hasta 15 MB · videos hasta 100 MB / 3 min
                   </span>
-                </label>
+                </div>
                 {assets.length > 0 && (
                   <div className="asset-list">
                     {assets.map((asset) => (
