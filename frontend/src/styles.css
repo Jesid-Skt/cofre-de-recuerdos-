@@ -1308,3 +1308,30 @@ summary:focus-visible {
     transform: rotate(360deg);
   }
 }
+
+/* Solo panel administrativo: fondo claro y buen contraste */
+.admin-page,
+.dashboard-page {
+  min-height: 100dvh;
+  background-color: #f7f3ed;
+  color: #39332e;
+}
+
+.admin-page .topbar,
+.dashboard-page .topbar {
+  background-color: #f7f3ed;
+  color: #39332e;
+  border-bottom-color: #e8dfd5;
+}
+
+.admin-page h1,
+.admin-page h2,
+.dashboard-page h1,
+.dashboard-page h2 {
+  color: #39332e;
+}
+
+.admin-page .quiet,
+.dashboard-page .quiet {
+  color: #5c544d;
+}
