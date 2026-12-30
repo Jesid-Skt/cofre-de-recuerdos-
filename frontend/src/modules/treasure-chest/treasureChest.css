@@ -1189,22 +1189,46 @@
     max-width: 420px;
   }
   .chest-dock-bar {
-    border-radius: 20px;
+    display: grid;
     grid-template-columns: 36px minmax(0, 1fr) 36px;
-    gap: 0.45rem;
-    padding: 0.48rem 0.58rem;
+    grid-template-areas:
+      "prev meta next"
+      "actions actions actions";
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 22px;
+  }
+  .chest-dock-nav:first-of-type {
+    grid-area: prev;
+    justify-self: start;
+  }
+  .chest-dock-meta {
+    grid-area: meta;
+    min-width: 0;
+    text-align: center;
+  }
+  .chest-dock-nav:last-of-type {
+    grid-area: next;
+    justify-self: end;
   }
   .chest-dock-actions {
-    grid-column: 1 / -1;
+    grid-area: actions;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
   }
   .chest-dock-actions .chest-dock-open {
     width: auto;
-    min-width: 124px;
-    padding: 0.48rem 1rem;
+    min-width: 120px;
+    padding: 0.5rem 1.05rem;
+  }
+  .chest-dock-actions .chest-dock-fav {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
   }
   .chest-playing-page {
     padding: 0;
@@ -1227,6 +1251,7 @@
     font-size: var(--editorial-button-size);
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .ken-burns,
