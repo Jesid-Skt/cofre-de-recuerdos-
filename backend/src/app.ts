@@ -43,15 +43,39 @@ if (cloudinaryConfigured) {
   });
 }
 
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      env.FRONTEND_ORIGIN,
+      ...(process.env.CORS_ORIGINS ?? "").split(",")
+    ]
+      .map(origin => origin.trim())
+      .filter(Boolean)
+  )
+);
+
 const app = express();
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(helmet());
-app.use(cors({ origin: env.FRONTEND_ORIGIN, methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key", "X-Invitation-Token", "X-Chest-Access-Token"] }));
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+    callback(new HttpError(403, "Origen no permitido por CORS"));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key", "X-Invitation-Token", "X-Chest-Access-Token"]
+}));
 app.use(express.json({ limit: "256kb" }));
 app.use((req, _res, next) => {
   req.body ??= {};
   next();
 });
+
+app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
 
 const api = express.Router();
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
@@ -619,24 +643,6 @@ api.get(
   })
 );
 
-api.patch("/events/:eventId/envelopes/:envelopeId/favorite", authenticate, requireEventRole(["owner", "collaborator"]), asyncRoute(async (req, res) => {
-  const eventId = routeParam(req, "eventId");
-  const envelope = await Envelope.findOne({ _id: routeParam(req, "envelopeId"), eventId }).select("_id");
-  if (!envelope) throw new HttpError(404, "Sobre no encontrado");
-  const favorite = await Favorite.findOne({ eventId, envelopeId: envelope._id, userId: req.authUser!.id });
-  if (favorite) await favorite.deleteOne();
-  else await Favorite.create({ eventId, envelopeId: envelope._id, userId: req.authUser!.id });
-  res.json({ favorite: !favorite });
-}));
-
-api.get("/events/:eventId/favorites", authenticate, requireEventRole(["owner", "collaborator"]), asyncRoute(async (req, res) => {
-  const favorites = await Favorite.find({ eventId: routeParam(req, "eventId"), userId: req.authUser!.id }).select("envelopeId").lean();
-  res.json(favorites.map(item => String(item.envelopeId)));
-}));
-
-app.use("/api/v1", api);
-app.use((_req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
-app.use(errorHandler);
 api.get(
   "/events/:eventId/envelopes/:envelopeId/timelapse.mp4",
   authenticateIfProvided,
@@ -818,17 +824,31 @@ api.get(
           );
         }
 
-        await runFfmpeg([
-          "-y",
-          "-i", videoPath,
-          "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,format=yuv420p",
-          "-c:v", "libx264",
-          "-preset", "veryfast",
-          "-crf", "23",
-          "-c:a", "aac",
-          "-movflags", "+faststart",
-          outPath
-        ]);
+        try {
+          await runFfmpeg([
+            "-y",
+            "-i", videoPath,
+            "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,format=yuv420p",
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "23",
+            "-c:a", "aac",
+            "-movflags", "+faststart",
+            outPath
+          ]);
+        } catch {
+          await runFfmpeg([
+            "-y",
+            "-i", videoPath,
+            "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,format=yuv420p",
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-crf", "23",
+            "-an",
+            "-movflags", "+faststart",
+            outPath
+          ]);
+        }
       } else {
         const msgFile = path.join(workDir, "message.txt");
         await writeFile(msgFile, trimmedMessage.slice(0, 600), "utf8");
@@ -879,5 +899,24 @@ api.get(
     }
   })
 );
+
+api.patch("/events/:eventId/envelopes/:envelopeId/favorite", authenticate, requireEventRole(["owner", "collaborator"]), asyncRoute(async (req, res) => {
+  const eventId = routeParam(req, "eventId");
+  const envelope = await Envelope.findOne({ _id: routeParam(req, "envelopeId"), eventId }).select("_id");
+  if (!envelope) throw new HttpError(404, "Sobre no encontrado");
+  const favorite = await Favorite.findOne({ eventId, envelopeId: envelope._id, userId: req.authUser!.id });
+  if (favorite) await favorite.deleteOne();
+  else await Favorite.create({ eventId, envelopeId: envelope._id, userId: req.authUser!.id });
+  res.json({ favorite: !favorite });
+}));
+
+api.get("/events/:eventId/favorites", authenticate, requireEventRole(["owner", "collaborator"]), asyncRoute(async (req, res) => {
+  const favorites = await Favorite.find({ eventId: routeParam(req, "eventId"), userId: req.authUser!.id }).select("envelopeId").lean();
+  res.json(favorites.map(item => String(item.envelopeId)));
+}));
+
+app.use("/api/v1", api);
+app.use((_req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
+app.use(errorHandler);
 
 export { app };
