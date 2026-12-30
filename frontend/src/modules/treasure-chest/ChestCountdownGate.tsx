@@ -209,7 +209,7 @@ export default function ChestCountdownGate({
         <p className="chest-gate-note">
           {status.earlyOpenAuthorized
             ? "El propietario habilitó la apertura anticipada para este evento."
-            : "La cuenta regresiva usa la hora del servidor para mantener la apertura sincronizada."}
+            : "Un Momento Para la Eternidad."}
         </p>
       </section>
     </main>
